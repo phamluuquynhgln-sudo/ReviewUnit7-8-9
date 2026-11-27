@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Unit 7–9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging homework sheet for 9–10 year olds
+   IDEA: a printed worksheet that comes alive — word cards you drag into blanks
+   PICTURE: the exercise itself, cards and dashed blanks, starting right under the title
+   COLOUR and TYPE: Queen navy #111c37 + gold #f5cf6b, warm paper ground, Baloo 2 + Nunito
+   LAYOUT: one column ≤ 860px, sticky progress bar, sticky word bank for Bài 1 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff8ec,#14182a);--card:light-dark(#ffffff,#1d2238);--ink:light-dark(#1d2033,#eef0f8);
+ --mute:light-dark(#5d6178,#a9aec6);--line:light-dark(#e7dcc6,#343a58);--navy:#111c37;--gold:#f5cf6b;
+ --chip:light-dark(#fff3cf,#3a3420);--chipb:light-dark(#e9c25a,#b8963a);--slot:light-dark(#fbf6ea,#22283f);
+ --ok:#1f9d55;--okbg:light-dark(#e3f6ea,#173a28);--bad:#d93b3b;--badbg:light-dark(#fde6e6,#4a1d22);--acc:#e8572a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.brand{background:var(--navy);color:var(--gold);text-align:center;font:800 14px/1 'Baloo 2',sans-serif;letter-spacing:.08em;padding:10px 12px}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:8px max(4vw,14px);display:flex;align-items:center;gap:12px}
+.top b{font-family:'Baloo 2',sans-serif;white-space:nowrap}
+.bar{flex:1;height:10px;background:#2b375c;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.wrap{max-width:860px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+h1{font:800 clamp(28px,5vw,42px)/1.05 'Baloo 2',sans-serif;margin:6px 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 12px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:var(--gold);border-radius:99px;padding:4px 14px;font:700 13px 'Baloo 2',sans-serif}
+.name{display:flex;gap:10px;align-items:center;margin:16px 0 6px;flex-wrap:wrap}
+.name input{font:16px Nunito,sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px;flex:1;max-width:340px}
+.how{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:10px 14px;color:var(--mute);font-size:15px}
+section{margin-top:30px}
+h2{font:800 24px/1.15 'Baloo 2',sans-serif;margin:0}
+.vi{color:var(--mute);margin:2px 0 12px;font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:14px;background:light-dark(#fdf0d2,#262b45);min-height:56px}
+.bank.sticky{position:sticky;top:44px;z-index:10;box-shadow:0 6px 14px -10px #0006}
+.chip{font:700 16px Nunito,sans-serif;color:var(--ink);background:var(--chip);border:2px solid var(--chipb);border-bottom-width:4px;border-radius:11px;padding:7px 12px;min-height:44px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.chip.sel{outline:3px solid var(--acc);outline-offset:2px}
+.chip.ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 10px 24px #0005;cursor:grabbing}
+.chip.used{opacity:.25}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:48px;padding:2px;border:2px dashed var(--chipb);border-radius:12px;background:var(--slot);vertical-align:middle}
+.slot .chip{border-bottom-width:2px;cursor:pointer}
+.slot.over{background:light-dark(#fff0b8,#4a4224)}
+.slot.ok{border:2px solid var(--ok);background:var(--okbg)}
+.slot.bad{border:2px solid var(--bad);background:var(--badbg)}
+.slot.flash{animation:fl .5s 4}
+@keyframes fl{50%{background:#ffd2c4;border-color:var(--acc)}}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:12px}
+.vr{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.vr .n{font:800 15px 'Baloo 2',sans-serif;color:var(--acc);width:22px;flex:none}
+.vr .m{flex:1;font-weight:700}
+.vr .slot{min-width:120px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
+.q.done{border-color:var(--ok)}
+.qh{display:flex;gap:10px;align-items:baseline}
+.qh .n{font:800 18px 'Baloo 2',sans-serif;color:var(--acc);flex:none}
+.qh .p{font-weight:700}
+.line{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.line .end{font:800 22px 'Baloo 2',sans-serif}
+.q .bank{background:light-dark(#fbf4e2,#262b45)}
+.submit{display:block;margin:34px auto 0;font:800 22px 'Baloo 2',sans-serif;background:var(--acc);color:#fff;border:0;border-bottom:5px solid #b03d17;border-radius:16px;padding:12px 40px;cursor:pointer;min-height:56px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;z-index:60;max-width:92vw;text-align:center;font-weight:700}
+.ov{position:fixed;inset:0;background:#0b1024cc;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.res{background:var(--card);color:var(--ink);border-radius:22px;max-width:460px;width:100%;padding:22px;text-align:center;border-top:10px solid var(--gold)}
+.res .big{font-size:56px;line-height:1}
+.res h3{font:800 28px/1.1 'Baloo 2',sans-serif;margin:8px 0 2px}
+.res .sc{font:800 44px 'Baloo 2',sans-serif;color:var(--acc)}
+.res table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.res td{border-bottom:1px solid var(--line);padding:6px;text-align:left}.res td+td{text-align:right;font-weight:800}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btns button{font:800 16px Nunito,sans-serif;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--navy);color:var(--gold)}
+.btns button.alt{background:var(--line);color:var(--ink)}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:40px}
+footer b{color:var(--ink)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:80}
+@media(prefers-reduced-motion:reduce){.slot.flash{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="brand">👑 QUEEN ENGLISH CENTER</div>
+<div class="top"><b id="cnt">Đã làm 0/50</b><div class="bar"><i id="pg"></i></div></div>
+<div class="wrap">
+  <h1>Ôn tập Unit 7–9 · Tiếng Anh 4</h1>
+  <p class="sub">Our timetables · My favourite subjects · Our sports day</p>
+  <span class="badge">👑 Queen English Center</span>
+  <div class="name"><label for="nm"><b>Tên con:</b></label><input id="nm" placeholder="Nhập tên của con" autocomplete="off"></div>
+  <div class="how">Kéo thẻ từ vào ô trống. Hoặc chạm vào thẻ: ở Bài 2–4 thẻ tự vào ô trống kế tiếp; ở Bài 1 chạm thẻ rồi chạm ô. Chạm thẻ đã đặt để trả về.</div>
+  <div id="app"></div>
+  <button class="submit" id="sub">Nộp bài</button>
+  <footer>👑 <b>QUEEN ENGLISH CENTER</b> · Tiếng Anh 4 Global Success · Unit 7–9</footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="ov" id="ov" hidden><div class="res" id="res"></div></div>
+<canvas id="cf" hidden></canvas>
+<script>
+{
+const CENTER="QUEEN ENGLISH CENTER", PASS=0.95;
+const VOCAB=[["môn Lịch sử và Địa lý","history and geography"],["môn Khoa học","science"],["môn Tiếng Việt","Vietnamese"],["môn Tin học","IT"],["môn Giáo dục thể chất","PE"],["môn học","subject"],["thời khóa biểu","timetable"],["yêu thích nhất","favourite"],["nhà khoa học","scientist"],["họa sĩ","painter"],["ca sĩ","singer"],["giáo viên Tin học","IT teacher"],["ngày hội thể thao","sports day"],["môn cầu lông","badminton"],["tháng Hai","February"],["tháng Chín","September"],["tháng Mười hai","December"],["thứ Tư","Wednesday"],["thứ Năm","Thursday"],["vì, bởi vì","because"]];
+const EX2=[["What|subjects|do|you|have|today","?"],["I|have|it|on|Mondays|and|Fridays","."],["Do|you|have|science|on|Wednesdays","?"],["Peter and Tony|don't|have|English|on|Mondays","."],["What's|your|favourite|subject","?"],["I|like|maths|because|I|want|to|be|a|maths teacher","."],["IT|is|not|my|favourite|subject","."],["Is|your|sports day|in|August","?"],["Our|sports day|isn't|in|June,|it's|in|July","."],["What|sports|do|you|play|in|your|sports day","?"]];
+const EX3=[["When / you / have / music / ?","When|do|you|have|music","?","does"],["I / have / it / Tuesdays / Thursdays.","I|have|it|on|Tuesdays|and|Thursdays",".","in"],["Mai / have / Vietnamese / Fridays.","Mai|has|Vietnamese|on|Fridays",".","have"],["you / have / art / Mondays? – No, / I / have / it / Wednesdays.","Do|you|have|art|on|Mondays?|No,|I|don't.|I|have|it|on|Wednesdays",".","Does"],["My / favourite / subjects / be / English / art.","My|favourite|subjects|are|English|and|art",".","is"],["Why / you / like / science / ?","Why|do|you|like|science","?","does"],["Because / I / want / be / scientist.","Because|I|want|to|be|a|scientist",".","an"],["I / like / English / because / I / want / be / English teacher.","I|like|English|because|I|want|to|be|an|English teacher",".","a"],["When / be / your / sports day? – It / be / October.","When|is|your|sports day?|It's|in|October",".","on"],["The boys / play / basketball / now.","The boys|are|playing|basketball|now",".","is|play"]];
+const EX4=[["Hôm nay bạn có những môn học gì? – Mình có môn Toán và môn Tin học.","What|subjects|do|you|have|today?|I|have|maths|and|IT",".","does"],["Khi nào bạn có môn Lịch sử và Địa lý? – Mình có môn đó vào thứ Ba và thứ Năm.","When|do|you|have|history and geography?|I|have|it|on|Tuesdays|and|Thursdays",".","in"],["Bạn có môn Khoa học vào thứ Hai không? – Không. Mình có môn đó vào thứ Tư.","Do|you|have|science|on|Mondays?|No,|I|don't.|I|have|it|on|Wednesdays",".","isn't"],["Bạn Mai có môn Âm nhạc vào các ngày thứ Sáu.","Mai|has|music|on|Fridays",".","have|in"],["Môn học yêu thích của bạn có phải là Mĩ thuật không? – Không phải. Mình thích Tiếng Anh.","Is|your|favourite|subject|art?|No,|it|isn't.|I|like|English",".","don't"],["Tại sao bạn thích môn Tin học? – Vì mình muốn trở thành giáo viên Tin học.","Why|do|you|like|IT?|Because|I|want|to|be|an|IT teacher",".","a"],["Mình thích môn Âm nhạc vì mình muốn trở thành ca sĩ.","I|like|music|because|I|want|to|be|a|singer",".","an"],["Ngày hội thể thao của bạn có phải vào tháng Năm không? – Không, nó vào tháng Sáu.","Is|your|sports day|in|May?|No,|it|isn't.|It's|in|June",".","on"],["Các bạn chơi môn thể thao gì trong ngày hội thể thao? – Chúng mình chơi bóng đá và cầu lông.","What|sports|do|you|play|in|your|sports day?|We|play|football|and|badminton",".","are"],["Các bạn nam đang chơi bóng rổ ở sân chơi.","The boys|are|playing|basketball|in|the|playground",".","is"]];
+const SECT=[{t:"Exercise 1. Write the words.",v:"Bài 1. Kéo từ Tiếng Anh vào đúng nghĩa Tiếng Việt.",k:"v"},{t:"Exercise 2. Reorder the words to make sentences.",v:"Bài 2. Sắp xếp các từ thành câu đúng.",k:"s",d:EX2},{t:"Exercise 3. Use the words given to write sentences.",v:"Bài 3. Dùng từ gợi ý viết câu (thêm từ còn thiếu, chia động từ). Có 1–2 thẻ thừa.",k:"h",d:EX3},{t:"Exercise 4. Translate into English.",v:"Bài 4. Dịch sang Tiếng Anh. Có 1–2 thẻ thừa.",k:"h",d:EX4}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const chips=(g,arr)=>arr.map((w,i)=>`<button type="button" class="chip" data-g="${g}" data-val="${esc(w)}" data-i="${i}">${esc(w)}</button>`).join('');
+const ITEMS=[];// {sec, g, slots[]}
+let html='';
+SECT.forEach((s,si)=>{
+  html+=`<section id="s${si+1}"><h2>${esc(s.t)}</h2><p class="vi">${esc(s.v)}</p>`;
+  if(s.k==="v"){
+    html+=`<div class="bank sticky" data-g="v">${chips("v",shuf(VOCAB.map(x=>x[1])))}</div><div class="vt">`;
+    VOCAB.forEach((x,i)=>{html+=`<div class="vr"><span class="n">${i+1}</span><span class="m">${esc(x[0])}</span><span class="slot" data-g="v" data-ans="${esc(x[1])}" data-it="v${i}"></span></div>`;ITEMS.push({sec:0,id:"v"+i})});
+    html+=`</div>`;
+  } else s.d.forEach((r,qi)=>{
+    const g=`q${si}_${qi}`, prompt=s.k==="s"?null:r[0], ans=(s.k==="s"?r[0]:r[1]).split('|'), end=s.k==="s"?r[1]:r[2], extra=s.k==="h"&&r[3]?r[3].split('|'):[];
+    let pool=shuf(ans.concat(extra));
+    html+=`<div class="q" data-q="${g}"><div class="qh"><span class="n">${qi+1}.</span>${prompt?`<span class="p">${esc(prompt)}</span>`:''}</div><div class="line">${ans.map(w=>`<span class="slot" data-g="${g}" data-ans="${esc(w)}" data-it="${g}"></span>`).join('')}<span class="end">${esc(end)}</span></div><div class="bank" data-g="${g}">${chips(g,pool)}</div></div>`;
+    ITEMS.push({sec:si,id:g});
+  });
+  html+=`</section>`;
+});
+const app=document.getElementById('app');app.innerHTML=html;
+const TOTAL=ITEMS.length;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bankOf=g=>$(`.bank[data-g="${g}"]`);
+const slotsOf=id=>$$(`.slot[data-it="${id}"]`);
+const locked=sl=>sl.dataset.lock==="1";
+function toBank(ch){const b=bankOf(ch.dataset.g),i=+ch.dataset.i;const nx=[...b.children].find(c=>+c.dataset.i>i);b.insertBefore(ch,nx||null);ch.closest('.slot')?.classList.remove('ok','bad');update()}
+function place(ch,sl){if(locked(sl)||sl.dataset.g!==ch.dataset.g)return;const old=sl.querySelector('.chip');if(old===ch)return;const from=ch.parentElement;if(old){toBank(old)}
+  sl.classList.remove('ok','bad');sl.appendChild(ch);if(from.classList.contains('slot'))from.classList.remove('ok','bad');update()}
+let sel=null;const clearSel=()=>{sel?.classList.remove('sel');sel=null};
+function tapChip(ch){const sl=ch.parentElement;
+  if(sl.classList.contains('slot')){if(!locked(sl)){toBank(ch);clearSel()}return}
+  if(ch.dataset.g==="v"){if(sel===ch){clearSel();return}clearSel();sel=ch;ch.classList.add('sel');return}
+  const empty=$$(`.slot[data-g="${ch.dataset.g}"]`).find(s=>!s.firstElementChild);if(empty)place(ch,empty)}
+// pointer drag
+let drag=null;
+app.addEventListener('pointerdown',e=>{const ch=e.target.closest('.chip');if(!ch)return;const sl=ch.parentElement;if(sl.classList.contains('slot')&&locked(sl))return;
+  drag={ch,x:e.clientX,y:e.clientY,on:false,ghost:null,over:null,py:e.clientY};ch.setPointerCapture?.(e.pointerId)});
+app.addEventListener('pointermove',e=>{if(!drag)return;
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;drag.on=true;clearSel();
+    const gh=drag.ch.cloneNode(true);gh.classList.add('ghost');document.body.appendChild(gh);drag.ghost=gh;drag.ch.classList.add('used');scrollLoop()}
+  e.preventDefault();drag.py=e.clientY;drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+  const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest('.slot');
+  if(drag.over&&drag.over!==sl)drag.over.classList.remove('over');
+  if(sl&&sl.dataset.g===drag.ch.dataset.g&&!locked(sl)){sl.classList.add('over');drag.over=sl}else drag.over=null});
+function scrollLoop(){if(!drag||!drag.on)return;const y=drag.py,h=innerHeight;if(y<80)scrollBy(0,-14);else if(y>h-70)scrollBy(0,14);requestAnimationFrame(scrollLoop)}
+function endDrag(e,cancel){if(!drag)return;const d=drag;drag=null;
+  if(!d.on){if(!cancel)tapChip(d.ch);return}
+  d.ghost.remove();d.ch.classList.remove('used');d.over?.classList.remove('over');
+  if(!cancel&&d.over)place(d.ch,d.over);
+  else if(!cancel){const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest('.bank')&&d.ch.parentElement.classList.contains('slot'))toBank(d.ch)}}
+app.addEventListener('pointerup',e=>endDrag(e,false));app.addEventListener('pointercancel',e=>endDrag(e,true));
+app.addEventListener('click',e=>{const sl=e.target.closest('.slot');if(!sl||e.target.closest('.chip'))return;if(sel&&sel.dataset.g===sl.dataset.g){place(sel,sl);clearSel()}});
+// progress
+const filled=id=>slotsOf(id).every(s=>s.firstElementChild);
+function update(){let n=0;ITEMS.forEach(it=>{const f=filled(it.id);if(f)n++;const q=$(`.q[data-q="${it.id}"]`);q&&q.classList.toggle('done',f)});
+  $('#cnt').textContent=`Đã làm ${n}/${TOTAL}`;$('#pg').style.width=(n/TOTAL*100)+'%'}
+const toast=$('#toast');let tt;function say(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,3500)}
+// grading
+function grade(){const per=[0,0,0,0],tot=[0,0,0,0];let right=0;
+  ITEMS.forEach(it=>{tot[it.sec]++;let ok=true;slotsOf(it.id).forEach(s=>{const c=s.firstElementChild,g=c&&c.dataset.val===s.dataset.ans;s.classList.toggle('ok',g);s.classList.toggle('bad',!g);if(!g)ok=false});
+    it.ok=ok;if(ok){per[it.sec]++;right++}});return{right,per,tot}}
+$('#sub').addEventListener('click',()=>{const empty=$$('.slot').filter(s=>!s.firstElementChild);
+  if(empty.length){say(`Con còn ${empty.length} ô trống. Làm nốt rồi nộp nhé!`);empty.slice(0,8).forEach(s=>{s.classList.remove('flash');void s.offsetWidth;s.classList.add('flash')});empty[0].scrollIntoView({behavior:'smooth',block:'center'});return}
+  const r=grade(),need=Math.ceil(TOTAL*PASS),pass=r.right>=need,pct=Math.round(r.right/TOTAL*100),nm=$('#nm').value.trim()||'Con';
+  const rows=['Bài 1 · Từ vựng','Bài 2 · Sắp xếp câu','Bài 3 · Viết câu','Bài 4 · Dịch'].map((t,i)=>`<tr><td>${t}</td><td>${r.per[i]}/${r.tot[i]}</td></tr>`).join('');
+  $('#res').innerHTML=pass?`<div class="big">🏆</div><h3>Xuất sắc, ${esc(nm)}!</h3><div class="sc">${r.right}/${TOTAL} · ${pct}%</div><table>${rows}</table><span class="badge">👑 ${CENTER}</span><p>Con đã hoàn thành bài ôn tập Unit 7–9. Chụp màn hình gửi cô nhé!</p><div class="btns"><button class="alt" id="cl">Xem lại bài</button></div>`
+  :`<div class="big">💪</div><h3>Cố lên, ${esc(nm)}!</h3><div class="sc">${r.right}/${TOTAL} · ${pct}%</div><table>${rows}</table><p>Con cần đúng ít nhất ${need} câu. Ô đỏ là chỗ cần sửa, ô xanh là con đã làm đúng rồi. Làm lại chút nữa là đạt thôi!</p><span class="badge">👑 ${CENTER}</span><div class="btns"><button id="rw">Làm lại câu sai</button><button class="alt" id="ra">Làm lại từ đầu</button></div>`;
+  $('#ov').hidden=false;if(pass)confetti();
+  $('#cl')?.addEventListener('click',()=>{$('#ov').hidden=true});
+  $('#rw')?.addEventListener('click',()=>{$('#ov').hidden=true;let first=null;
+    ITEMS.forEach(it=>{slotsOf(it.id).forEach(s=>{if(it.ok){s.dataset.lock="1"}else{s.classList.remove('ok');if(s.classList.contains('bad')){first=first||s;toBank(s.firstElementChild);s.classList.remove('bad')}}})});
+    update();first&&first.scrollIntoView({behavior:'smooth',block:'center'})});
+  $('#ra')?.addEventListener('click',()=>{$('#ov').hidden=true;$$('.slot').forEach(s=>{delete s.dataset.lock;s.classList.remove('ok','bad');const c=s.firstElementChild;c&&toBank(c)});update();scrollTo({top:0,behavior:'smooth'})});
+});
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cv=$('#cf'),cx=cv.getContext('2d');cv.hidden=false;cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#f5cf6b','#e8572a','#1f9d55','#3b82f6','#ec4899','#111c37'];const P=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*6)]}));let t=0;
+  (function f(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(++t<220)requestAnimationFrame(f);else cv.hidden=true})()}
+update();
+}
+</script>
+</body>
+</html>
